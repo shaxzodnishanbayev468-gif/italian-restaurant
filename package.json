@@ -1,0 +1,19 @@
+{
+  "name": "aurelio-ristorante",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AURELIO — a premium 3D website for an Italian restaurant (Three.js, no build step).",
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "start": "npx --yes serve . -l 3000",
+    "serve": "python3 -m http.server 3000"
+  },
+  "keywords": [
+    "italian-restaurant",
+    "threejs",
+    "3d",
+    "landing-page",
+    "premium"
+  ],
+  "license": "MIT"
+}

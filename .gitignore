@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Build output (if you later add a bundler)
+dist/
+.cache/

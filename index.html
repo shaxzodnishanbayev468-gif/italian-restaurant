@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120c08" />
+  <title>AURELIO — Ristorante Italiano · Fine Dining</title>
+  <meta name="description" content="AURELIO — an immersive fine-dining Italian experience. Handmade pasta, wood-fired classics and a curated cellar in an atmosphere crafted with passion." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AURELIO — Ristorante Italiano" />
+  <meta property="og:description" content="An immersive fine-dining Italian experience." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js as ES module (3D hero) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ===== Preloader ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">A</div>
+      <div class="preloader__bar"><span id="loaderFill"></span></div>
+      <p class="preloader__label">Apparecchiando la tavola<span class="dots"></span></p>
+    </div>
+  </div>
+
+  <!-- ===== Custom cursor ===== -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"></span>
+  </div>
+
+  <!-- ===== Scroll progress ===== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__brand" data-cursor="link" aria-label="AURELIO home">
+      <span class="nav__brand-mark">A</span>
+      <span class="nav__brand-text">
+        <strong>AURELIO</strong>
+        <em>Ristorante&nbsp;Italiano</em>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#story" data-cursor="link">Storia</a>
+      <a href="#menu" data-cursor="link">Menu</a>
+      <a href="#gallery" data-cursor="link">Galleria</a>
+      <a href="#experience" data-cursor="link">Esperienza</a>
+      <a href="#contact" data-cursor="link">Contatti</a>
+      <a href="#reserve" class="nav__cta" data-cursor="link">Prenota</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <canvas class="hero__canvas" id="scene"></canvas>
+      <div class="hero__vignette"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">★★★★★ · Guida Michelin · Dal 1962</p>
+        <h1 class="hero__title">
+          <span class="reveal" style="--d:.05s">Il sapore</span>
+          <span class="reveal hero__title--accent" style="--d:.15s">dell'Italia</span>
+          <span class="reveal" style="--d:.25s">autentica</span>
+        </h1>
+        <p class="hero__lead reveal" style="--d:.35s">
+          Pasta fatta a mano, ingredienti di stagione e una cantina
+          curata — un viaggio sensoriale nel cuore della cucina italiana.
+        </p>
+        <div class="hero__actions reveal" style="--d:.45s">
+          <a href="#reserve" class="btn btn--gold" data-cursor="link">
+            <span>Prenota un tavolo</span>
+          </a>
+          <a href="#menu" class="btn btn--ghost" data-cursor="link">
+            <span>Scopri il menu</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#story" class="hero__scroll" data-cursor="link" aria-label="Scroll down">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Scorri</span>
+      </a>
+
+      <div class="hero__badge">
+        <svg viewBox="0 0 200 200" class="hero__badge-svg" aria-hidden="true">
+          <defs>
+            <path id="circlePath" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+          </defs>
+          <text>
+            <textPath href="#circlePath">CUCINA · CON · AMORE · TRADIZIONE · ITALIANA · </textPath>
+          </text>
+        </svg>
+        <span class="hero__badge-star">✦</span>
+      </div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Antipasti</span><span class="marquee__dot">✦</span>
+        <span>Pasta Fresca</span><span class="marquee__dot">✦</span>
+        <span>Forno a Legna</span><span class="marquee__dot">✦</span>
+        <span>Dolci della Nonna</span><span class="marquee__dot">✦</span>
+        <span>Vini Pregiati</span><span class="marquee__dot">✦</span>
+        <span>Antipasti</span><span class="marquee__dot">✦</span>
+        <span>Pasta Fresca</span><span class="marquee__dot">✦</span>
+        <span>Forno a Legna</span><span class="marquee__dot">✦</span>
+        <span>Dolci della Nonna</span><span class="marquee__dot">✦</span>
+        <span>Vini Pregiati</span><span class="marquee__dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ===== Story ===== -->
+    <section class="story section" id="story">
+      <div class="story__grid">
+        <div class="story__visual reveal">
+          <div class="story__plate" id="storyPlate">
+            <div class="story__plate-ring"></div>
+            <div class="story__plate-ring story__plate-ring--2"></div>
+            <div class="story__plate-emoji">🍝</div>
+          </div>
+          <div class="story__est">Est.<br />1962</div>
+        </div>
+
+        <div class="story__text">
+          <p class="eyebrow reveal">La nostra storia</p>
+          <h2 class="section__title reveal">
+            Tre generazioni<br />di <span class="accent">passione</span>
+          </h2>
+          <p class="reveal">
+            Nato in una piccola trattoria di Bologna, AURELIO porta in tavola
+            le ricette tramandate dalla nonna Lucia — ogni piatto è un atto
+            d'amore, ogni ingrediente scelto a mano dai migliori produttori
+            italiani.
+          </p>
+          <p class="reveal">
+            Oggi uniamo la tradizione a una visione contemporanea: una sala
+            elegante, un servizio impeccabile e una cucina che racconta
+            l'Italia in ogni boccone.
+          </p>
+
+          <div class="stats reveal">
+            <div class="stat">
+              <span class="stat__num" data-count="62" data-suffix="">0</span>
+              <span class="stat__label">Anni di tradizione</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="48" data-suffix="">0</span>
+              <span class="stat__label">Piatti d'autore</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="320" data-suffix="">0</span>
+              <span class="stat__label">Etichette in cantina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section class="menu section" id="menu">
+      <div class="section__head">
+        <p class="eyebrow reveal">Il nostro menu</p>
+        <h2 class="section__title reveal">Sapori <span class="accent">selezionati</span></h2>
+        <p class="section__sub reveal">
+          Un percorso degustazione che attraversa l'Italia, dai colli toscani
+          alle coste siciliane.
+        </p>
+      </div>
+
+      <div class="menu__tabs reveal" id="menuTabs" role="tablist">
+        <button class="menu__tab is-active" data-cat="antipasti" role="tab">Antipasti</button>
+        <button class="menu__tab" data-cat="primi" role="tab">Primi</button>
+        <button class="menu__tab" data-cat="secondi" role="tab">Secondi</button>
+        <button class="menu__tab" data-cat="dolci" role="tab">Dolci</button>
+      </div>
+
+      <div class="menu__list" id="menuList"><!-- injected by app.js --></div>
+    </section>
+
+    <!-- ===== Gallery / Signature ===== -->
+    <section class="gallery section" id="gallery">
+      <div class="section__head">
+        <p class="eyebrow reveal">Le firme dello chef</p>
+        <h2 class="section__title reveal">Piatti <span class="accent">d'autore</span></h2>
+      </div>
+
+      <div class="gallery__grid">
+        <article class="gcard reveal" style="--g:#7a1f2b,#3a0d13">
+          <div class="gcard__emoji">🍕</div>
+          <div class="gcard__body">
+            <h3>Pizza Tartufo</h3>
+            <p>Fior di latte, funghi porcini e tartufo nero del Norcia.</p>
+          </div>
+          <span class="gcard__price">€24</span>
+        </article>
+        <article class="gcard reveal" style="--g:#3a5a2a,#16240f">
+          <div class="gcard__emoji">🥗</div>
+          <div class="gcard__body">
+            <h3>Burrata Pugliese</h3>
+            <p>Crema di burrata, pomodorini confit e basilico fresco.</p>
+          </div>
+          <span class="gcard__price">€18</span>
+        </article>
+        <article class="gcard reveal" style="--g:#8a5a1f,#3a2409">
+          <div class="gcard__emoji">🍷</div>
+          <div class="gcard__body">
+            <h3>Brunello Riserva</h3>
+            <p>Selezione di etichette toscane invecchiate in rovere.</p>
+          </div>
+          <span class="gcard__price">€12</span>
+        </article>
+        <article class="gcard reveal" style="--g:#7a4a1a,#3a2009">
+          <div class="gcard__emoji">🍝</div>
+          <div class="gcard__body">
+            <h3>Tagliatelle al Tartufo</h3>
+            <p>Pasta all'uovo tirata a mano, burro nocciola e tartufo.</p>
+          </div>
+          <span class="gcard__price">€28</span>
+        </article>
+        <article class="gcard reveal" style="--g:#6a2a3a,#2a0d16">
+          <div class="gcard__emoji">🍰</div>
+          <div class="gcard__body">
+            <h3>Tiramisù Aurelio</h3>
+            <p>Savoiardi, mascarpone e caffè espresso del nostro torrefattore.</p>
+          </div>
+          <span class="gcard__price">€11</span>
+        </article>
+        <article class="gcard reveal" style="--g:#2a4a4a,#0d1f1f">
+          <div class="gcard__emoji">🦞</div>
+          <div class="gcard__body">
+            <h3>Branzino in Crosta</h3>
+            <p>Pescato del giorno, crosta di sale e olio EVO biologico.</p>
+          </div>
+          <span class="gcard__price">€32</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="exp section" id="experience">
+      <div class="exp__inner">
+        <p class="eyebrow reveal">L'esperienza</p>
+        <h2 class="section__title reveal">Più di una <span class="accent">cena</span></h2>
+        <div class="exp__grid">
+          <div class="exp__item reveal">
+            <span class="exp__icon">🔥</span>
+            <h3>Forno a legna</h3>
+            <p>Le nostre pizze e i secondi nascono in un forno a legna a 430°C.</p>
+          </div>
+          <div class="exp__item reveal">
+            <span class="exp__icon">👨‍🍳</span>
+            <h3>Chef's table</h3>
+            <p>Un posto in prima fila sulla cucina, con menu degustazione dedicato.</p>
+          </div>
+          <div class="exp__item reveal">
+            <span class="exp__icon">🍇</span>
+            <h3>Wine pairing</h3>
+            <p>Il nostro sommelier abbina ogni portata all'etichetta perfetta.</p>
+          </div>
+          <div class="exp__item reveal">
+            <span class="exp__icon">🎻</span>
+            <h3>Musica dal vivo</h3>
+            <p>Ogni venerdì, le note di un quartetto d'archi accompagnano la serata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="quotes section">
+      <div class="quotes__inner reveal">
+        <span class="quotes__mark">“</span>
+        <blockquote id="quoteText">
+          Un'esperienza che resta nel cuore. La pasta più buona fuori dall'Italia,
+          servita in un'atmosfera magica.
+        </blockquote>
+        <p class="quotes__author" id="quoteAuthor">— La Repubblica Gastronomica</p>
+        <div class="quotes__dots" id="quoteDots"></div>
+      </div>
+    </section>
+
+    <!-- ===== Reservation ===== -->
+    <section class="reserve section" id="reserve">
+      <div class="reserve__grid">
+        <div class="reserve__intro">
+          <p class="eyebrow reveal">Prenotazioni</p>
+          <h2 class="section__title reveal">Riserva il tuo <span class="accent">tavolo</span></h2>
+          <p class="reveal">
+            Ti aspettiamo per un'esperienza indimenticabile. Per gruppi superiori
+            a 8 persone, contattaci direttamente.
+          </p>
+          <ul class="reserve__info reveal">
+            <li><strong>Orari</strong> Mar–Dom · 18:00 – 23:30</li>
+            <li><strong>Telefono</strong> +39 051 000 1962</li>
+            <li><strong>Indirizzo</strong> Via della Cucina 12, Bologna</li>
+          </ul>
+        </div>
+
+        <form class="reserve__form reveal" id="reserveForm" novalidate>
+          <div class="field">
+            <input type="text" id="r-name" name="name" required placeholder=" " data-cursor="text" />
+            <label for="r-name">Nome e cognome</label>
+          </div>
+          <div class="field">
+            <input type="email" id="r-email" name="email" required placeholder=" " data-cursor="text" />
+            <label for="r-email">Email</label>
+          </div>
+          <div class="field field--row">
+            <div class="field">
+              <input type="date" id="r-date" name="date" required placeholder=" " data-cursor="text" />
+              <label for="r-date">Data</label>
+            </div>
+            <div class="field">
+              <input type="time" id="r-time" name="time" required placeholder=" " data-cursor="text" />
+              <label for="r-time">Ora</label>
+            </div>
+          </div>
+          <div class="field">
+            <select id="r-guests" name="guests" required data-cursor="link">
+              <option value="" disabled selected hidden></option>
+              <option>1 persona</option>
+              <option>2 persone</option>
+              <option>3 persone</option>
+              <option>4 persone</option>
+              <option>5 persone</option>
+              <option>6 persone</option>
+              <option>7 persone</option>
+              <option>8 persone</option>
+            </select>
+            <label for="r-guests" class="label--static">Numero di ospiti</label>
+          </div>
+          <div class="field">
+            <textarea id="r-note" name="note" rows="2" placeholder=" " data-cursor="text"></textarea>
+            <label for="r-note">Richieste speciali (facoltativo)</label>
+          </div>
+          <button type="submit" class="btn btn--gold btn--full" data-cursor="link">
+            <span>Conferma prenotazione</span>
+          </button>
+          <p class="reserve__success" id="reserveSuccess" hidden>
+            ✦ Grazie! La tua richiesta è stata ricevuta. Ti contatteremo a breve.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer / Contact ===== -->
+  <footer class="footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="nav__brand-mark">A</span>
+        <h3>AURELIO</h3>
+        <p>Ristorante Italiano · Bologna</p>
+        <div class="footer__social">
+          <a href="#" data-cursor="link" aria-label="Instagram">Instagram</a>
+          <a href="#" data-cursor="link" aria-label="Facebook">Facebook</a>
+          <a href="#" data-cursor="link" aria-label="TripAdvisor">TripAdvisor</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Menu</h4>
+        <a href="#menu" data-cursor="link">Antipasti</a>
+        <a href="#menu" data-cursor="link">Primi & Secondi</a>
+        <a href="#menu" data-cursor="link">Dolci</a>
+        <a href="#menu" data-cursor="link">Carta dei vini</a>
+      </div>
+      <div class="footer__col">
+        <h4>Orari</h4>
+        <p>Martedì – Domenica</p>
+        <p>18:00 – 23:30</p>
+        <p>Lunedì chiuso</p>
+      </div>
+      <div class="footer__col">
+        <h4>Contatti</h4>
+        <p>Via della Cucina 12</p>
+        <p>40100 Bologna, Italia</p>
+        <p>+39 051 000 1962</p>
+        <p>ciao@aurelio.it</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> AURELIO Ristorante. Tutti i diritti riservati.</p>
+      <p>Fatto con <span class="footer__heart">♥</span> e tanto basilico</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/scene.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
