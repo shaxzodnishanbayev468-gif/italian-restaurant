@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - claude/fervent-lovelace-9v4Fa
+      - claude/nifty-allen-DfEeP
   workflow_dispatch:
 
 # Permissions required for the GITHUB_TOKEN to publish to Pages.
