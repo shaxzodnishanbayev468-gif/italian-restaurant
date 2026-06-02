@@ -39,7 +39,7 @@ jobs:
         # package.json out of the deployed artifact.
         run: |
           mkdir -p _site
-          cp -r index.html css js _site/
+          cp -r index.html tutor.html css js _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -25,16 +25,44 @@ framework, deploys anywhere.
 - **Accessible**: respects `prefers-reduced-motion`, keyboard-friendly,
   graceful fallback if WebGL is unavailable.
 
+## 🎓 PARLO — Italian-language tutor (`tutor.html`)
+
+Alongside the restaurant, the repo ships a second, standalone page:
+**PARLO** — a personal, adaptive **Italian tutor for Uzbek speakers**
+(absolute beginner → fluency in 4 months). Everything is explained in
+**Uzbek**. It reuses AURELIO's design system (same fonts, palette and
+shared `app.js` chrome), so the two pages feel like one product.
+
+- **Live pronunciation (TTS)** — every Italian word/phrase has a 🔊
+  button using the browser's `SpeechSynthesis` (`it-IT`).
+- **Speaking & Fluency** — speak into the mic (`SpeechRecognition`,
+  `it-IT`); the page scores your pronunciation, highlights missed words
+  and gives Uzbek feedback. Gracefully degrades to *listen & repeat*
+  where speech recognition isn't available (Firefox/Safari).
+- **8 interactive A1 lessons** — vocabulary, example sentences, an Uzbek
+  grammar note and a mini-quiz each.
+- **Flashcards** with lightweight **spaced repetition** (Leitner-style),
+  saved to `localStorage`.
+- **Level check**, a **4-month roadmap** (A1 → B2) and a **progress
+  dashboard** (lessons, words, speaking, daily streak).
+
+No backend, no build step — all client-side. The speech features need a
+recent Chromium-based browser and microphone permission. Open it at
+`/tutor.html` (linked from the restaurant footer too).
+
 ## 📂 Structure
 
 ```
 italian-restaurant/
-├── index.html        # Page structure & content
+├── index.html        # Restaurant page (AURELIO)
+├── tutor.html        # PARLO — Italian-language tutor (for Uzbek speakers)
 ├── css/
-│   └── style.css     # All styling, design tokens & responsive rules
+│   ├── style.css     # Shared styling, design tokens & responsive rules
+│   └── tutor.css     # Tutor-only components (built on style.css tokens)
 ├── js/
 │   ├── scene.js      # Three.js 3D hero scene (ES module)
-│   └── app.js        # UI: preloader, cursor, menu, form, carousel…
+│   ├── app.js        # Shared UI: preloader, cursor, nav, reveals, counters…
+│   └── tutor.js      # Tutor logic: lessons, TTS/STT, flashcards, speaking
 ├── package.json
 └── README.md
 ```

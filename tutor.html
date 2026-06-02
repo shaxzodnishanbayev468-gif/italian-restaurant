@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120c08" />
+  <title>PARLO — Italyan tili · 0 dan ravonlikgacha (o'zbek tilida)</title>
+  <meta name="description" content="PARLO — o'zbeklar uchun shaxsiy italyan tili tutori. 4 oyda noldan ravon muloqotgacha: jonli darslar, ovozli talaffuz, kartalar (takror) va Speaking mashqlari. Hammasi o'zbek tilida tushuntiriladi." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PARLO — Italyan tilini o'zbekcha o'rgan" />
+  <meta property="og:description" content="Noldan boshlab 4 oyda italyan tilida erkin gaplash. Shaxsiy adaptiv tutor." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts (same family as AURELIO) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tutor.css" />
+</head>
+<body class="tutor">
+  <!-- ===== Preloader ===== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">P</div>
+      <div class="preloader__bar"><span id="loaderFill"></span></div>
+      <p class="preloader__label">Preparo la lezione<span class="dots"></span></p>
+    </div>
+  </div>
+
+  <!-- ===== Custom cursor ===== -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"></span>
+  </div>
+
+  <!-- ===== Scroll progress ===== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__brand" data-cursor="link" aria-label="PARLO bosh sahifa">
+      <span class="nav__brand-mark">P</span>
+      <span class="nav__brand-text">
+        <strong>PARLO</strong>
+        <em>Italiano&nbsp;· o'zbekcha</em>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Asosiy menyu">
+      <a href="#level" data-cursor="link">Daraja</a>
+      <a href="#plan" data-cursor="link">Reja</a>
+      <a href="#lessons" data-cursor="link">Darslar</a>
+      <a href="#flashcards" data-cursor="link">Kartalar</a>
+      <a href="#speaking" data-cursor="link">Speaking</a>
+      <a href="#progress" data-cursor="link">Jarayon</a>
+      <a href="#level" class="nav__cta" data-cursor="link">Boshlash</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Menyuni ochish/yopish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero hero--tutor" id="home">
+      <div class="hero__tricolore" aria-hidden="true"></div>
+      <div class="hero__vignette"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">Shaxsiy tutor · 0 dan boshlab · A1 → B2</p>
+        <h1 class="hero__title">
+          <span class="reveal" style="--d:.05s">Ciao! Men sening</span>
+          <span class="reveal hero__title--accent" style="--d:.15s">italyan tili</span>
+          <span class="reveal" style="--d:.25s">o'qituvchingman</span>
+        </h1>
+        <p class="hero__lead reveal" style="--d:.35s">
+          Kuniga atigi 20–30 daqiqa bilan, <strong>4 oyda</strong> italyan tilida
+          erkin gaplashishni boshlaysan. Sekin-sekin, har bir narsani
+          <strong>o'zbek tilida</strong> tushuntirib boraman — qo'rqishning hojati yo'q.
+        </p>
+        <div class="hero__actions reveal" style="--d:.45s">
+          <a href="#level" class="btn btn--gold" data-cursor="link">
+            <span>Darajangizni aniqlaymiz</span>
+          </a>
+          <a href="#lessons" class="btn btn--ghost" data-cursor="link">
+            <span>Birinchi darsni ko'rish</span>
+          </a>
+        </div>
+
+        <!-- Live pronunciation demo -->
+        <div class="hero__demo reveal" style="--d:.55s">
+          <span class="hero__demo-label">Eshitib ko'r:</span>
+          <button class="chip chip--speak" data-say="Ciao!" data-cursor="link">🔊 Ciao!</button>
+          <button class="chip chip--speak" data-say="Buongiorno" data-cursor="link">🔊 Buongiorno</button>
+          <button class="chip chip--speak" data-say="Mi chiamo Marco" data-cursor="link">🔊 Mi chiamo…</button>
+          <span class="hero__demo-hint" id="ttsHint"></span>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" data-cursor="link" aria-label="Pastga aylantirish">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Pastga</span>
+      </a>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Parlare</span><span class="marquee__dot">✦</span>
+        <span>Ascoltare</span><span class="marquee__dot">✦</span>
+        <span>Imparare</span><span class="marquee__dot">✦</span>
+        <span>Praticare</span><span class="marquee__dot">✦</span>
+        <span>Fluency</span><span class="marquee__dot">✦</span>
+        <span>Parlare</span><span class="marquee__dot">✦</span>
+        <span>Ascoltare</span><span class="marquee__dot">✦</span>
+        <span>Imparare</span><span class="marquee__dot">✦</span>
+        <span>Praticare</span><span class="marquee__dot">✦</span>
+        <span>Fluency</span><span class="marquee__dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ===== About / Methodology ===== -->
+    <section class="story section" id="about">
+      <div class="story__grid">
+        <div class="story__visual reveal">
+          <div class="story__plate">
+            <div class="story__plate-ring"></div>
+            <div class="story__plate-ring story__plate-ring--2"></div>
+            <div class="story__plate-emoji">🇮🇹</div>
+          </div>
+          <div class="story__est">4<br />oy</div>
+        </div>
+
+        <div class="story__text">
+          <p class="eyebrow reveal">Qanday ishlaymiz</p>
+          <h2 class="section__title reveal">
+            Quruq qoidalar emas —<br /><span class="accent">jonli til</span>
+          </h2>
+          <p class="reveal">
+            Men zamonaviy metodikalarni birlashtiraman: <strong>Communicative
+            Approach</strong> (muloqotga asoslangan), <strong>TPRS</strong>
+            (hikoyalar orqali), <strong>Spaced Repetition</strong> (oraliqli
+            takror) va <strong>Immersion</strong> (tilga sho'ng'ish). Agar bir
+            usul senga qiyin bo'lsa — darhol boshqasiga o'taman.
+          </p>
+          <p class="reveal">
+            Har bir dars o'tgan darsning takrori bilan boshlanadi va jonli
+            mashq bilan tugaydi. Xato qilsang — xafa bo'lma: avval
+            rag'batlantираман, keyin xatoni o'zbekcha tushunarli qilib ko'rsataman.
+          </p>
+
+          <div class="stats reveal">
+            <div class="stat">
+              <span class="stat__num" data-count="4" data-suffix=" oy">0</span>
+              <span class="stat__label">Noldan ravonlikgacha</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="25" data-suffix=" daq">0</span>
+              <span class="stat__label">Kunlik mashg'ulot</span>
+            </div>
+            <div class="stat">
+              <span class="stat__num" data-count="600" data-suffix="+">0</span>
+              <span class="stat__label">Asosiy so'z va ibora</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Level check ===== -->
+    <section class="level section" id="level">
+      <div class="section__head">
+        <p class="eyebrow reveal">1-qadam</p>
+        <h2 class="section__title reveal">Darajangizni <span class="accent">aniqlaymiz</span></h2>
+        <p class="section__sub reveal">
+          Bir necha qisqa savol. To'g'ri javob bermasang ham xavotir olma —
+          biz aynan shuning uchun shu yerdamiz. 🙂
+        </p>
+      </div>
+      <div class="level__box reveal" id="levelBox"><!-- injected by tutor.js --></div>
+    </section>
+
+    <!-- ===== 4-month roadmap ===== -->
+    <section class="plan section" id="plan">
+      <div class="section__head">
+        <p class="eyebrow reveal">Yo'l xaritasi</p>
+        <h2 class="section__title reveal">4 oylik <span class="accent">intensiv reja</span></h2>
+        <p class="section__sub reveal">
+          Har oy aniq maqsad bilan. Sekin boshlaymiz, keyin tezlashamiz —
+          sening tezligingga moslashib.
+        </p>
+      </div>
+
+      <div class="plan__grid">
+        <article class="planc reveal">
+          <div class="planc__head">
+            <span class="planc__month">1-oy</span>
+            <span class="planc__level">A1</span>
+          </div>
+          <h3>Poydevor &amp; birinchi gaplar</h3>
+          <p class="planc__focus">Salomlashish · tanishish · raqamlar · oila · <em>essere/avere</em> · hozirgi zamon.</p>
+          <ul class="planc__list">
+            <li>O'zingni tanishtirish va savol berish</li>
+            <li>Kafeda buyurtma berish</li>
+            <li>Oddiy kundalik gaplar tuzish</li>
+          </ul>
+          <span class="planc__goal">Maqsad: o'zin haqida 1 daqiqa gapirish</span>
+        </article>
+
+        <article class="planc reveal">
+          <div class="planc__head">
+            <span class="planc__month">2-oy</span>
+            <span class="planc__level">A2</span>
+          </div>
+          <h3>Kundalik hayot</h3>
+          <p class="planc__focus">O'tgan zamon (<em>passato prossimo</em>) · kelasi zamon · xarid · yo'l so'rash · ko'proq fe'llar.</p>
+          <ul class="planc__list">
+            <li>Kechagi kuning haqida gapirish</li>
+            <li>Do'kon, vokzal, mehmonxonada muloqot</li>
+            <li>Reja va istaklarni aytish</li>
+          </ul>
+          <span class="planc__goal">Maqsad: kundalik vaziyatlarda erkin</span>
+        </article>
+
+        <article class="planc reveal">
+          <div class="planc__head">
+            <span class="planc__month">3-oy</span>
+            <span class="planc__level">B1</span>
+          </div>
+          <h3>Fikr &amp; suhbat</h3>
+          <p class="planc__focus">Fikr bildirish · hikoya qilish · shartli mayl (<em>condizionale</em>) · bog'lovchilar.</p>
+          <ul class="planc__list">
+            <li>Voqeani boshidan oxirigacha aytish</li>
+            <li>Rozilik/e'tirozni bildirish</li>
+            <li>Telefon va xizmat suhbatlari</li>
+          </ul>
+          <span class="planc__goal">Maqsad: 10 daqiqa to'xtamasdan suhbat</span>
+        </article>
+
+        <article class="planc reveal">
+          <div class="planc__head">
+            <span class="planc__month">4-oy</span>
+            <span class="planc__level">B2</span>
+          </div>
+          <h3>Ravonlik (Fluency)</h3>
+          <p class="planc__focus">Mavhum mavzular · bahs · <em>congiuntivo</em> · iboralar · tabiiy talaffuz.</p>
+          <ul class="planc__list">
+            <li>Mavzu bo'yicha fikr himoya qilish</li>
+            <li>Film/kitobni muhokama qilish</li>
+            <li>Tabiiy, italyancha &laquo;jaranglovchi&raquo; nutq</li>
+          </ul>
+          <span class="planc__goal">Maqsad: erkin muloqot — Fluency 🎯</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Lessons ===== -->
+    <section class="lessons section" id="lessons">
+      <div class="section__head">
+        <p class="eyebrow reveal">Darslar · 1-oy (A1)</p>
+        <h2 class="section__title reveal">Jonli <span class="accent">darslar</span></h2>
+        <p class="section__sub reveal">
+          Darsni bos — yangi so'zlarni <strong>eshit</strong> (🔊), misollarni ko'r,
+          o'zbekcha izohni o'qi va kichik mashq bilan mustahkamla.
+        </p>
+      </div>
+      <div class="lessons__grid" id="lessonsGrid"><!-- injected by tutor.js --></div>
+    </section>
+
+    <!-- ===== Flashcards ===== -->
+    <section class="cards section" id="flashcards">
+      <div class="section__head">
+        <p class="eyebrow reveal">Oraliqli takror</p>
+        <h2 class="section__title reveal">So'z <span class="accent">kartalari</span></h2>
+        <p class="section__sub reveal">
+          Kartani bos — aylanadi. &laquo;Bilaman&raquo; desang — kamroq ko'rinadi;
+          &laquo;Takror&raquo; — tez-tez qaytadi. Miyaga shunday mustahkam o'rnashadi.
+        </p>
+      </div>
+      <div class="cards__stage reveal" id="cardsStage"><!-- injected by tutor.js --></div>
+    </section>
+
+    <!-- ===== Speaking & Fluency ===== -->
+    <section class="speak section" id="speaking">
+      <div class="section__head">
+        <p class="eyebrow reveal">Maxsus bo'lim</p>
+        <h2 class="section__title reveal">Speaking &amp; <span class="accent">Fluency</span></h2>
+        <p class="section__sub reveal">
+          Bu yer faqat <strong>gapirish</strong> uchun. Iborani eshit (🔊), keyin
+          mikrofonni bosib <strong>o'zing ayt</strong> (🎤) — men talaffuzingni
+          tahlil qilib, o'zbekcha izoh beraman.
+        </p>
+      </div>
+      <div class="speak__panel reveal" id="speakPanel"><!-- injected by tutor.js --></div>
+    </section>
+
+    <!-- ===== Progress ===== -->
+    <section class="prog section" id="progress">
+      <div class="section__head">
+        <p class="eyebrow reveal">Sening yo'ling</p>
+        <h2 class="section__title reveal">Jarayon &amp; <span class="accent">natijalar</span></h2>
+      </div>
+      <div class="prog__box reveal" id="progBox"><!-- injected by tutor.js --></div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="contact">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="nav__brand-mark">P</span>
+        <h3>PARLO</h3>
+        <p>Italyan tili · o'zbek tilida · 0 → Fluency</p>
+        <div class="footer__social">
+          <a href="#level" data-cursor="link">Boshlash</a>
+          <a href="#lessons" data-cursor="link">Darslar</a>
+          <a href="#speaking" data-cursor="link">Speaking</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Bosqichlar</h4>
+        <a href="#plan" data-cursor="link">1-oy · A1</a>
+        <a href="#plan" data-cursor="link">2-oy · A2</a>
+        <a href="#plan" data-cursor="link">3-oy · B1</a>
+        <a href="#plan" data-cursor="link">4-oy · B2</a>
+      </div>
+      <div class="footer__col">
+        <h4>Mashqlar</h4>
+        <a href="#lessons" data-cursor="link">Darslar</a>
+        <a href="#flashcards" data-cursor="link">Kartalar</a>
+        <a href="#speaking" data-cursor="link">Speaking</a>
+        <a href="#progress" data-cursor="link">Jarayon</a>
+      </div>
+      <div class="footer__col">
+        <h4>Maslahat</h4>
+        <p>Kuniga 20–30 daqiqa</p>
+        <p>Har kuni — ozdan, lekin doim</p>
+        <p>Xatodan qo'rqma 🙂</p>
+        <p><a href="index.html" data-cursor="link">🍝 AURELIO restoran sayti</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> PARLO · Italyan tili tutori. O'zbek tilida.</p>
+      <p>Fatto con <span class="footer__heart">♥</span> · Coraggio, ce la fai!</p>
+    </div>
+  </footer>
+
+  <!-- Shared chrome (preloader, cursor, nav, reveal, counters) — guarded, safe to reuse -->
+  <script src="js/app.js" defer></script>
+  <!-- Tutor logic (lessons, TTS/STT, flashcards, speaking, progress) -->
+  <script type="module" src="js/tutor.js"></script>
+</body>
+</html>
